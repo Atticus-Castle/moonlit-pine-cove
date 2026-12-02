@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#141d2b" />
+  <link rel="icon" href="data:," />
+  <link rel="license" href="./credits.md" />
+  <title>松湾月升</title>
+</head>
+<body>
+  <main aria-label="松湾月升 · 岸边的月夜湖景">
+    <canvas id="lake-view" tabindex="0" aria-label="月夜湖湾。拖动或按方向键环顾，Home 回到初始视角，空格暂停或继续岸风、水纹和星空。"></canvas>
+    <p id="status" role="status">正在载入湖景…</p>
+    <div class="controls" role="group" aria-label="观景控制" hidden>
+      <button id="reset" type="button" aria-label="回到初始视角" aria-keyshortcuts="Home" data-label="回到初始视角">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 10a7 7 0 1 1 1.4 7.1M5.2 5.7v4.8H10"/></svg>
+      </button>
+      <button id="pause" type="button" aria-label="暂停动态" aria-keyshortcuts="Space" aria-pressed="false" data-label="暂停动态">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="pause-symbol"><path d="M9 6.5v11M15 6.5v11"/></g><path class="play-symbol" d="m9 6.4 8.6 5.6L9 17.6Z"/></svg>
+      </button>
+    </div>
+  </main>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

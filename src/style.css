@@ -1,0 +1,21 @@
+:root { color-scheme: dark; font-family: "PingFang SC", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body, main { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+main { position: relative; background: linear-gradient(#1c2841, #354355 54%, #141e29 55%, #0c1620); }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; }
+canvas:active { cursor: grabbing; }
+canvas:focus { outline: none; }
+canvas[data-keyboard]:focus-visible { outline: 1px solid #e9eff455; outline-offset: -3px; }
+[hidden] { display: none !important; }
+#status { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); margin: 0; color: #dee4e8; font-size: .875rem; letter-spacing: .08em; text-align: center; line-height: 1.6; }
+.controls { position: absolute; display: flex; gap: 2px; right: max(22px, env(safe-area-inset-right)); bottom: max(19px, env(safe-area-inset-bottom)); padding: 2px; border: 1px solid #d8e3ed35; border-radius: 28px; background: #11192370; backdrop-filter: blur(9px); }
+.controls button { cursor: pointer; position: relative; width: 42px; height: 42px; border: 0; border-radius: 50%; background: transparent; color: #edf1f1c7; padding: 11px; }
+.controls button:hover, .controls button:focus-visible { background: #e6eef318; color: white; }
+button:focus-visible { outline: 2px solid #eef5fa; outline-offset: 1px; }
+button svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+.play-symbol, [aria-pressed="true"] .pause-symbol { display:none; }
+[aria-pressed="true"] .play-symbol { display:block; }
+button::after { content: attr(data-label); position: absolute; bottom: calc(100% + 9px); right: 0; white-space: nowrap; color: #eef1f3; font-size: .8125rem; background: #101923e8; border-radius: 5px; padding: 5px 9px; opacity: 0; pointer-events: none; }
+button:focus-visible::after { opacity: 1; }
+@media (hover:hover) { button:hover::after { opacity: 1; transition: opacity .15s .4s; } }
+@media (pointer:coarse) { .controls button { width: 44px; height: 44px; } }
