@@ -13,11 +13,12 @@
     <canvas id="lake-view" tabindex="0" aria-label="月夜湖湾。拖动或按方向键环顾，Home 回到初始视角，空格暂停或继续岸风、水纹和星空。"></canvas>
     <p id="status" role="status">正在载入湖景…</p>
     <div class="controls" role="group" aria-label="观景控制" hidden>
+      <audio id="soundtrack" src="./audio/gymnopedie-no-1.mp3" preload="none" loop></audio>
+      <button id="music" type="button" aria-label="背景音乐：萨蒂《第一号吉姆诺佩迪》" aria-pressed="false" data-label="开启配乐">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.2h3.7L12 5v14l-5.3-4.2H3z"/><path class="sound-off" d="m16 10 4 4m0-4-4 4"/><path class="sound-on" d="M15.4 8.8a4.5 4.5 0 0 1 0 6.4m2.7-9.1a8.3 8.3 0 0 1 0 11.8"/></svg>
+      </button>
       <button id="reset" type="button" aria-label="回到初始视角" aria-keyshortcuts="Home" data-label="回到初始视角">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 10a7 7 0 1 1 1.4 7.1M5.2 5.7v4.8H10"/></svg>
-      </button>
-      <button id="pause" type="button" aria-label="暂停动态" aria-keyshortcuts="Space" aria-pressed="false" data-label="暂停动态">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="pause-symbol"><path d="M9 6.5v11M15 6.5v11"/></g><path class="play-symbol" d="m9 6.4 8.6 5.6L9 17.6Z"/></svg>
       </button>
     </div>
   </main>

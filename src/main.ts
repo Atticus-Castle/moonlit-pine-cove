@@ -11,10 +11,37 @@ import './style.css';
 const canvas = document.querySelector<HTMLCanvasElement>('#lake-view')!;
 const status = document.querySelector<HTMLParagraphElement>('#status')!;
 const buttons = document.querySelector<HTMLElement>('.controls')!;
-const pause = document.querySelector<HTMLButtonElement>('#pause')!;
+const music = document.querySelector<HTMLButtonElement>('#music')!;
+const soundtrack = document.querySelector<HTMLAudioElement>('#soundtrack')!;
 const reset = document.querySelector<HTMLButtonElement>('#reset')!;
 const studies = new URLSearchParams(location.search);
 const study = import.meta.env.DEV && studies.has('study');
+
+function syncMusicButton() {
+  const playing = !soundtrack.paused && !soundtrack.error;
+  music.setAttribute('aria-pressed', String(playing));
+  music.dataset.label = playing ? '关闭配乐' : '开启配乐';
+}
+
+soundtrack.addEventListener('playing', syncMusicButton);
+soundtrack.addEventListener('pause', syncMusicButton);
+function musicUnavailable() {
+  syncMusicButton();
+  music.dataset.label = '配乐未能播放，点击重试';
+}
+soundtrack.addEventListener('error', musicUnavailable);
+music.addEventListener('click', async () => {
+  if (!soundtrack.paused) {
+    soundtrack.pause();
+    return;
+  }
+  try {
+    if (soundtrack.error) soundtrack.load();
+    await soundtrack.play();
+  } catch (error) {
+    if (!(error instanceof DOMException && error.name === 'AbortError')) musicUnavailable();
+  }
+});
 
 function daylightFromMoon(scene: THREE.Scene, direction: THREE.Vector3) {
   const moon = new THREE.DirectionalLight(new THREE.Color(1, .947, .875), 1.24);
@@ -203,17 +230,9 @@ async function start() {
   }
   let dirty = true;
   let paused = study || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function refreshPause() {
-    const label = paused ? '继续动态' : '暂停动态';
-    pause.setAttribute('aria-pressed', String(paused));
-    pause.setAttribute('aria-label', label);
-    pause.dataset.label = label;
-  }
-  function toggleMotion() { paused = !paused; refreshPause(); }
+  function toggleMotion() { paused = !paused; }
   const controls = study ? undefined : shoreControls(camera, canvas, toggleMotion);
-  pause.addEventListener('click', toggleMotion);
   if (controls) reset.addEventListener('click', controls.reset);
-  refreshPause();
   resize();
   new ResizeObserver(resize).observe(canvas);
   await renderer.compileAsync(scene,camera);
